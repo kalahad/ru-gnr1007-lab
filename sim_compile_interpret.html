@@ -167,7 +167,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:34px;lin
   <div class="card">
     <table class="spec">
       <tr><th>ประเด็น</th><th>Compiler</th><th>Interpreter</th></tr>
-      <tr><td class="name">วิธีแปล</td><td>แปลทั้งโปรแกรมก่อน สร้างไฟล์ execute (.exe)</td><td>แปล + รันทีละบรรทัด/คำสั่ง</td></tr>
+      <tr><td class="name">วิธีแปล</td><td>แปลทั้งโปรแกรมก่อน ได้ Object Code แล้ว Link เป็นไฟล์ .exe</td><td>แปล + รันทีละบรรทัด/คำสั่ง</td></tr>
       <tr><td class="name">ถ้ามี error กลางโปรแกรม</td><td>ไม่รันแม้แต่บรรทัดเดียว จนกว่าจะแก้ error</td><td>รันบรรทัดก่อนหน้าไปแล้ว ก่อนหยุดที่บรรทัด error</td></tr>
       <tr><td class="name">ความเร็วตอนรัน</td><td>เร็วกว่า (แปลไว้ล่วงหน้าแล้ว)</td><td>ช้ากว่า (แปลใหม่ทุกครั้งที่รัน)</td></tr>
       <tr><td class="name">ตัวอย่างภาษา</td><td>C, C++ (gcc/g++)</td><td>Python, JavaScript (มักใช้)</td></tr>
@@ -197,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:34px;lin
 <footer>
   พัฒนาโดย ผศ.ดร.กุลวลัญช์ วรุณสิน | สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยรามคำแหง<br>
   ไฟล์นี้เปิดใช้งานได้แบบออฟไลน์ (หากไม่มีอินเทอร์เน็ต ฟอนต์จะสลับเป็นฟอนต์ไทยของระบบโดยอัตโนมัติ)
-  <span style="display:block;margin-top:6px;font-size:.92em;opacity:.92">ห้องทดลองเสมือน GNR1007 v4.1 · <a href="https://kalahad.github.io/gnr1007/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">ศูนย์รวมเครื่องมือ GNR1007</a></span>
+  <span style="display:block;margin-top:6px;font-size:.92em;opacity:.92">ห้องทดลองเสมือน GNR1007 v5.3 · <a href="https://kalahad.github.io/gnr1007/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">ศูนย์รวมเครื่องมือ GNR1007</a></span>
 </footer>
 
 <script>
@@ -359,7 +359,7 @@ const QUIZ_BANK = [
   { q:'ถ้าโปรแกรมมี error ที่บรรทัดกลาง ๆ แบบ Interpreter จะเกิดอะไรขึ้น?', opts:['ไม่แสดงผลอะไรเลย','แสดงผลบรรทัดก่อนหน้าที่รันไปแล้ว ก่อนหยุดที่บรรทัด error','รันข้าม error ไปเลย','ปฏิเสธไม่ยอมรันตั้งแต่ต้น'], ans:1, exp:'Interpreter รันไปทีละบรรทัดจนกว่าจะชนบรรทัดที่ผิด จึงเห็นผลลัพธ์บางส่วนก่อนแล้ว' },
   { q:'ข้อดีหลักของ Interpreter คือข้อใด?', opts:['รันเร็วกว่า Compiler เสมอ','แก้ไข/ทดสอบโค้ดได้ง่ายและเห็นผลทันทีทีละบรรทัด','ไม่มีข้อผิดพลาดเลย','ใช้หน่วยความจำน้อยกว่าเสมอ'], ans:1, exp:'Interpreter เห็นผลลัพธ์ทันทีทีละบรรทัด เหมาะกับการทดสอบ/แก้บั๊ก' },
   { q:'ข้อดีหลักของ Compiler คือข้อใด?', opts:['รันเร็วกว่าหลังคอมไพล์เสร็จ เพราะไม่ต้องแปลซ้ำทุกครั้ง','เขียนโค้ดง่ายกว่า','ไม่ต้องตรวจสอบไวยากรณ์','ใช้ได้กับทุกภาษาโดยไม่ต้องแก้ไข'], ans:0, exp:'เมื่อคอมไพล์เป็น .exe แล้ว การรันครั้งต่อไปจะเร็วกว่าเพราะไม่ต้องแปลใหม่' },
-  { q:'ไฟล์ที่ได้จากการ Compile ภาษา C เรียกว่าอะไร?', opts:['ไฟล์ source code','ไฟล์ execute (.exe)','ไฟล์ .txt','ไฟล์ pseudo-code'], ans:1, exp:'ผลลัพธ์จากการ compile คือไฟล์ execute ที่รันได้โดยตรง' },
+  { q:'ไฟล์ที่ได้ทันทีหลังขั้น Compile ก่อนขั้น Link เรียกว่าอะไร?', opts:['Source Code (.c)','Object Code (.o / .obj)','Executable (.exe)','Pseudo-code'], ans:1, exp:'Compile ได้ Object Code ก่อน แล้ว Link รวมกับไลบรารีจึงได้ไฟล์ .exe ที่รันได้' },
   { q:'ภาษาใดต่อไปนี้มักใช้ Interpreter?', opts:['C','C++','Python','Assembly'], ans:2, exp:'Python เป็นภาษาที่นิยมใช้ Interpreter แปล+รันทีละบรรทัด' },
   { q:'กระบวนการแปลภาษาโปรแกรมให้เป็นภาษาเครื่อง เรียกโดยรวมว่าอะไร?', opts:['Translation (การแปลภาษา)','Compilation เท่านั้น','Debugging','Encryption'], ans:0, exp:'ทั้ง Compiler และ Interpreter คือเครื่องมือ "แปลภาษา" (Translation) คนละรูปแบบ' }
 ];

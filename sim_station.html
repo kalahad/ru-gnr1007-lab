@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทที่ 3: สถานีสูบน้ำ ST-01 กับชนิดข้อมูล | GNR 1007</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="station-common.css">
+<style>.labGate{position:fixed;inset:0;background:linear-gradient(135deg,rgba(10,26,64,.97),rgba(22,48,108,.97));z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.labGateBox{background:#fff;border-radius:20px;padding:34px 30px;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.labGateIcon{font-size:3rem;margin-bottom:10px;}
+.labGateBox h2{color:#0d1f4d;font-size:1.15rem;margin:0 0 10px;}
+.labGateBox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin:0 0 16px;}
+#labGateCodeBox input{width:100%;padding:10px 14px;border-radius:10px;border:2px solid #d7deee;font-family:'Courier New',monospace;font-size:.95rem;text-align:center;margin-bottom:10px;box-sizing:border-box;}
+#labGateCodeBox button{width:100%;background:#16306C;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit;}
+#labGateCodeBox button:hover{background:#24408a;}
+.labGateBack{display:inline-block;margin-top:16px;color:#16306C;font-weight:700;font-size:.82rem;text-decoration:none;}
+.labGateBack:hover{text-decoration:underline;}
+</style>
+<script src="station-common.js"></script>
+</head>
+<body>
+<div id="labGate" class="labGate" style="display:none">
+  <div class="labGateBox">
+    <div class="labGateIcon" id="labGateIcon">🔒</div>
+    <h2 id="labGateTitle">ห้องนี้ปิดให้บริการชั่วคราว</h2>
+    <p id="labGateMsg">ผู้สอนปิดการเข้าใช้งานห้องทดลองนี้ชั่วคราว</p>
+    <div id="labGateCodeBox" style="display:none">
+      <input type="text" id="labGateCodeInput" placeholder="กรอกรหัสเข้าใช้งาน" autocomplete="off">
+      <button id="labGateUnlockBtn">ปลดล็อก</button>
+      <p id="labGateCodeErr" style="display:none;color:#c0392b;font-size:.78rem;margin-top:8px;font-weight:700">รหัสไม่ถูกต้อง ลองใหม่อีกครั้ง</p>
+    </div>
+    <a href="index.html" class="labGateBack">← กลับหน้ารวมห้องทดลอง</a>
+  </div>
+</div>
+<script src="labs-config.js"></script>
+<script src="lab-core.js"></script>
+<script>ST.book='<b>Use with the Thai textbook, chapter 3, section 3.2</b><ol><li>Read section 3.2 first</li><li>Raise the water above 1.50 m and tap every item</li><li>Fill in the practice table in section 3.2</li></ol>';document.addEventListener('DOMContentLoaded',function(){ LabCore.initGate('sim_station.html'); });</script>
+<header><div class="hd"><div><a href="index.html" data-en="Back to all labs">กลับหน้ารวมห้องทดลอง</a><h1 data-en="Pumping station ST-01">สถานีสูบน้ำ ST-01</h1><p data-en="One station, all 7 kinds of data">สถานีเดียว รู้จักชนิดข้อมูลครบ 7 แบบ</p></div><div class="tools"><button type="button" id="bLang">English</button><button type="button" id="bTheme">โหมดมืด</button></div></div></header>
+<nav id="toc" aria-label="หัวข้อในหน้านี้"><div><span id="tocn"></span><div class="links"><a href="#part1" data-en="1 Explore">1 สำรวจสถานี</a><a href="#part2" data-en="2 Wrong box">2 ใส่ผิดกล่อง</a><a href="#part3" data-en="3 Sizes">3 ขนาดกล่อง</a><a href="#part4" data-en="4 Mission">4 ภารกิจ 10 ข้อ</a><a href="#part5" data-en="5 Code">5 โค้ดจริง</a></div></div></nav>
+<div class="wrap">
+<section id="part1"><h2 data-en="1. Explore the station">1. สำรวจสถานี</h2>
+<p data-en="Rain fills the canal, but the river is higher, so the water cannot drain by itself. Pumps lift it out. Move the sliders, then tap a device or a line in the data sheet.">ฝนตก น้ำลงคลอง แต่แม่น้ำสูงกว่า น้ำจึงไหลออกเองไม่ได้ ต้องใช้ปั๊มช่วย ลองเลื่อนระดับน้ำกับฝน แล้วแตะอุปกรณ์หรือช่องในใบข้อมูล</p>
+<div class="two"><div><div id="sc"></div><div class="sl"><label for="lv" data-en="Water level">ระดับน้ำ</label><input type="range" id="lv" min="0.5" max="2.4" step="0.05" value="1.2"><output id="lvo"></output><label for="rn" data-en="Rain, 24 h">ฝน 24 ชม.</label><input type="range" id="rn" min="0" max="120" step="0.5" value="12.5"><output id="rno"></output></div><div class="band" id="rb" role="status"></div>
+<div class="gateline" data-en="The gate is closed, so river water cannot flow back into the canal.">ประตูน้ำปิดอยู่ น้ำจากแม่น้ำจึงไหลย้อนเข้ามาไม่ได้</div></div>
+<div class="sheet" id="sheet"><h3 data-en="Data sheet for one station">ใบข้อมูลของสถานี 1 แห่ง</h3></div></div>
+<div class="card" id="info" aria-live="polite"></div>
+<div class="note" data-en="The 1.50 m and 2.00 m limits are made up for learning, not real flood warnings. Rain classes follow the Thai Meteorological Department’s 24-hour scale.">เกณฑ์ระดับน้ำ 1.50 และ 2.00 เมตร เป็นตัวเลขสมมติเพื่อการเรียน ไม่ใช่เกณฑ์เตือนภัยจริง ส่วนระดับความแรงของฝนใช้เกณฑ์ฝน 24 ชั่วโมงของกรมอุตุนิยมวิทยา</div></section>
+<section id="part2"><h2 data-en="2. Try the wrong box">2. ลองใส่ผิดกล่อง</h2>
+<h3 class="ex" data-en="Which type should hold a water level of 1.80 m?">ระดับน้ำ 1.80 เมตร เก็บด้วยอะไรดี</h3>
+<div class="row" id="e1"><button type="button" data-v="double">double</button><button type="button" data-v="int">int</button></div><div class="res"><div><span data-en="Stored value">เครื่องจำได้</span><b id="r1"></b></div><div><span data-en="Status">สถานะ</span><b id="r2"></b></div><div><span data-en="Pump">ปั๊ม</span><b id="r3"></b></div></div><div class="say" id="s1" role="status"></div>
+<h3 class="ex" data-en="Which type should hold station code 007?">รหัสสถานี 007 เก็บด้วยอะไรดี</h3>
+<div class="row" id="e2"><button type="button" data-v="char[]">char[]</button><button type="button" data-v="int">int</button></div><div class="say" id="s2" role="status"></div>
+<h3 class="ex" data-en="Six hourly levels in one array. Tap each slot.">ระดับน้ำ 6 ชั่วโมง อยู่ในแถวเดียว แตะดูทีละช่อง</h3>
+<div class="arr" id="arr"></div><div class="say" id="s3" role="status"></div></section>
+<section id="part3"><h2 data-en="3. Same idea, different sizes">3. กล่องเดียวกัน มีหลายขนาด</h2>
+<p data-en="Counting? Start with &lt;b&gt;int&lt;/b&gt;. Measuring? Start with &lt;b&gt;double&lt;/b&gt;. Use the others when you have a reason. Tap each one.">นับได้ เริ่มที่ <b>int</b> วัดได้ เริ่มที่ <b>double</b> ส่วนชนิดอื่นใช้เมื่อมีเหตุผล แตะดูทีละชนิด</p>
+<h3 class="ex" data-en="Counted: whole numbers">นับได้ เป็นจำนวนเต็ม</h3><div class="row fam" style="margin-top:4px"></div>
+<h3 class="ex" data-en="Measured: decimals">วัดได้ มีทศนิยม</h3><div class="row fam" style="margin-top:4px"></div>
+<h3 class="ex" data-en="One character">ตัวอักษร 1 ตัว</h3><div class="row fam" style="margin-top:4px"></div><div class="card" id="tc" aria-live="polite"></div>
+<div class="note" data-en="Sizes are those of common computers. long differs between systems, so use long long for big numbers. void and pointers come in chapters 6 and 7.">ขนาดเป็นค่าที่พบบนคอมพิวเตอร์ทั่วไป ชนิด long มีขนาดต่างกันตามเครื่อง จึงแนะนำ long long เมื่อต้องการเลขใหญ่ ส่วน void และ pointer จะพบในบทที่ 6 และ 7</div></section>
+<section id="part4"><h2 data-en="4. Mission: which box fits? 10 questions">4. ภารกิจ 10 ข้อ ข้อมูลนี้ใส่กล่องไหน</h2><div id="game"></div></section>
+<section id="part5"><h2 data-en="5. The real code">5. โค้ดจริงของสถานีนี้</h2><p data-en="The values follow the sliders in part 1. Copy and run it.">ค่าในโค้ดเปลี่ยนตามตัวเลื่อนในข้อ 1 คัดลอกไปรันได้ทันที</p><pre id="src" tabindex="0"></pre><div class="row"><button class="p" type="button" id="cp" data-en="Copy code">คัดลอกโค้ด</button></div><div class="say" id="cm" role="status"></div><p data-en="&lt;b&gt;Expected output&lt;/b&gt;"><b>ผลที่ควรได้</b></p><pre id="out"></pre></section>
+</div>
+<footer><span data-en="GNR 1007 · Faculty of Engineering, Ramkhamhaeng University">GNR 1007 การเขียนโปรแกรมคอมพิวเตอร์สำหรับวิศวกรโยธา · คณะวิศวกรรมศาสตร์ มหาวิทยาลัยรามคำแหง</span><br><span data-en="GNR1007 virtual lab v5.3">ห้องทดลองเสมือน GNR1007 v5.3</span> · <a href="https://kalahad.github.io/gnr1007/" data-en="GNR1007 tool hub">ศูนย์รวมเครื่องมือ GNR1007</a></footer>
+<script>
+{
+const {L,$,el,say}=ST,SN=['NORMAL','WATCH','DANGER'],LV=['1.20','1.25','1.35','1.50','1.65'];
+let sel='status',e1='double',e2='char[]',e3=0,tt=1;
+const lv=()=>+$('lv').value,rn=()=>+$('rn').value,zone=v=>v>=2?2:v>=1.5?1:0,f2=v=>v.toFixed(2),mm=()=>rn().toFixed(1);
+const F={
+name:{q:['ชื่ออะไร','What is it called?'],t:'char[20]',c:()=>'char name[20] = "ST-01";',v:()=>'ST-01',w:['ตัวอักษรเรียงต่อกัน จึงเก็บเป็นข้อความ ภาษา C ใช้แถวของ char','Letters in a row are text. In C, text is an array of char.']},
+pumps:{q:['มีกี่ตัว','How many?'],t:'int',c:()=>'int pumps = 2;',v:()=>'2',w:['ปั๊มนับได้ ไม่มีครึ่งตัว จึงใช้จำนวนเต็ม','You count pumps. There is no half pump, so use a whole number.']},
+width:{q:['กว้างเท่าไร','How wide?'],t:'double',c:()=>'double width = 4.00;',v:()=>L(['4.00 ม.','4.00 m']),w:['ความกว้างเป็นค่าที่วัด มีทศนิยมได้ จึงใช้ double','Width is measured and can have decimals, so use double.']},
+level:{q:['หลายค่า ชนิดเดียวกัน','Many values, one type'],t:'double[6]',c:()=>'double level[6];  // level[5] = '+f2(lv()),v:()=>'1.20, 1.25, …, '+f2(lv()),w:['เซนเซอร์วัดทุกชั่วโมง ได้ 6 ค่า เก็บเป็นแถวเดียว ช่องแรกคือ [0] ช่องล่าสุดคือ [5]','The sensor reads every hour. Six readings sit in one array. The first slot is [0] and the latest is [5].']},
+rain:{q:['ฝนเท่าไร','How much rain?'],t:'double',c:()=>'double rain = '+mm()+';',v:()=>mm()+L([' มม. ',' mm, '])+L(ST.band(rn())),w:['ฝนตกก่อน น้ำขึ้นทีหลัง ค่านี้จึงช่วยเตือนล่วงหน้า ฝน 1 มม. บนพื้นที่ 1 ตร.ม. คือน้ำ 1 ลิตร','Rain comes first and the water rises later, so this value gives early warning. 1 mm of rain on 1 square metre is 1 litre.']},
+pumpOn:{q:['ปั๊มเดินอยู่ไหม','Is the pump running?'],t:'bool',c:()=>'bool pumpOn = '+(zone(lv())>0)+';',v:()=>String(zone(lv())>0),w:['ตอบได้แค่ใช่หรือไม่ใช่ true เก็บเป็น 1 และ false เก็บเป็น 0','Only yes or no. true is stored as 1 and false as 0.']},
+status:{q:['น้ำอยู่โซนไหน','Which zone is the water in?'],t:'enum',c:()=>'enum Status status = '+SN[zone(lv())]+';',v:()=>SN[zone(lv())]+' ('+zone(lv())+')',w:['ไม้วัดน้ำมี 3 โซน เลือกได้ทีละโซน คนอ่านชื่อ เครื่องเก็บเลข NORMAL คือ 0 WATCH คือ 1 DANGER คือ 2','The gauge has 3 zones and the water is in one at a time. People read names and the computer stores numbers: NORMAL is 0, WATCH is 1, DANGER is 2.']},
+struct:{q:['หลายเรื่อง ของสถานีเดียว','Many facts about one station'],t:'struct',c:()=>'struct Station s;',v:()=>L(['ทั้งใบนี้','this whole sheet']),w:['ตู้ควบคุมต้องรู้ทุกค่าของสถานี struct จึงรวมทุกช่องไว้ในใบเดียว เรียกใช้ด้วยจุด เช่น s.pumps อ่านว่า จำนวนปั๊มของสถานี s','The control box needs every value, so struct keeps them on one sheet. Use a dot: s.pumps means the pumps of station s.']},
+gate:{q:['ประตูน้ำ','Flood gate'],w:['ตอนนี้แม่น้ำสูงกว่าคลอง ประตูจึงปิดกันน้ำย้อน เราจะสั่งเปิดปิดประตูเองในสถานีสูบน้ำ ภาค 2 (บทที่ 5)','The river is higher than the canal now, so the gate stays closed. You will control it yourself in Pumping station, part 2 (chapter 5).']}};
+for(const k in F){if(k==='gate')continue;const b=el('button');b.type='button';b.dataset.k=k;b.append(el('b','',k),el('span'));b.addEventListener('click',()=>pick(k));$('sheet').append(b)}
+const paint=ST.scene($('sc'),{pick,cap1:['คลอง 4.00 ม.','Canal 4.00 m']});
+function pick(k){sel=k;draw()}
+function draw(){const v=lv(),z=zone(v),r=rn();
+ paint({canal:v,river:2.5,rain:r,zone:z,pump:z>0,gate:false,sel:sel==='pumps'?'pumpOn':sel});
+ $('lvo').textContent=f2(v)+L([' ม.',' m']);$('rno').textContent=mm()+L([' มม.',' mm']);$('rb').textContent=L(ST.band(r));
+ $('sheet').querySelectorAll('button').forEach(b=>{b.lastChild.textContent=F[b.dataset.k].v();b.setAttribute('aria-pressed',b.dataset.k===sel)});
+ const f=F[sel],c=$('info');c.textContent='';c.append(el('strong','',f.q));if(f.t){const p=el('p');p.append(L(['ชนิด ','Type ']),el('b','',f.t));c.append(p)}c.append(el('p','',f.w));if(f.c){const p=el('p');p.append(el('code','cl',f.c()));c.append(p)}code()}
+$('lv').addEventListener('input',draw);$('rn').addEventListener('input',draw);
+function ex(){const i=e1==='int',x=i?1:1.8,z=zone(x);$('e1').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===e1));$('e2').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===e2));
+ $('r1').textContent=i?'1':'1.80';$('r2').textContent=SN[z];$('r3').textContent=L(z?['เดิน','On']:['หยุด','Off']);
+ i?say($('s1'),['ทศนิยมถูกตัดทิ้ง เครื่องคิดว่าน้ำ 1 เมตร ปั๊มไม่ทำงาน ทั้งที่น้ำเกินเกณฑ์แล้ว','The decimals are cut off. The computer thinks the level is 1 m, so the pump stays off even though the water is over the limit.'],'bad'):say($('s1'),['เก็บครบทั้งทศนิยม ปั๊มทำงานถูกเวลา','The decimals are kept, so the pump starts on time.'],'ok');
+ e2==='int'?say($('s2'),['พิมพ์ออกมาได้ 7 เลขศูนย์ข้างหน้าหายไป รหัสผิดทันที','It prints 7. The leading zeros are gone, so the code is wrong.'],'bad'):say($('s2'),['พิมพ์ออกมาได้ 007 ครบทุกตัว รหัสที่ไม่เอาไปบวกลบ ให้เก็บเป็นข้อความ','It prints 007 in full. Store codes you never add or subtract as text.'],'ok');
+ $('arr').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===e3));const v=e3<5?LV[e3]:'1.80';
+ e3===6?say($('s3'),['level[6] ไม่มีอยู่จริง แถวนี้มี 6 ช่อง คือ [0] ถึง [5] ภาษา C อาจไม่เตือน และค่าที่ได้เชื่อถือไม่ได้','level[6] does not exist. This array has 6 slots, [0] to [5]. C may not warn you, and the value cannot be trusted.'],'bad'):say($('s3'),[`level[${e3}] คือช่องที่ ${e3+1} มีค่า ${v}${e3===5?' เป็นค่าล่าสุด':''}`,`level[${e3}] is slot number ${e3+1}. Its value is ${v}${e3===5?', the latest one':''}.`],'ok')}
+$('e1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e1=b.dataset.v;ex()}});$('e2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e2=b.dataset.v;ex()}});
+for(let i=0;i<7;i++){const b=el('button',i===6?'out':'');b.type='button';b.dataset.v=i;b.append(el('span','',i<5?LV[i]:i===5?'1.80':'?'),el('small','','['+i+']'));b.addEventListener('click',()=>{e3=i;ex()});$('arr').append(b)}
+const T=[
+['int',0,['4 ไบต์','4 bytes'],['ประมาณ ±2,147 ล้าน','about ±2.147 billion'],['จำนวนปั๊ม','Number of pumps'],'int pumps = 2;','%d',['ใช้เป็นตัวแรกเสมอเมื่อนับของ','Your first choice for counting.']],
+['unsigned int',0,['4 ไบต์','4 bytes'],['0 ถึงประมาณ 4,294 ล้าน','0 to about 4.294 billion'],['จำนวนครั้งที่ปั๊มเปิดสะสม','Total pump starts'],'unsigned int starts = 1250;','%u',['ติดลบไม่ได้ ถ้าคิด 2 - 3 จะได้ 4294967295 ไม่ใช่ -1','It cannot be negative. 2 - 3 gives 4294967295, not -1.']],
+['short',0,['2 ไบต์','2 bytes'],['−32,768 ถึง 32,767','−32,768 to 32,767'],['ค่าดิบจากเซนเซอร์','Raw sensor reading'],'short raw = 12000;','%hd',['เล็กและประหยัด ใช้เมื่อเก็บข้อมูลจำนวนมาก','Small. Useful when you store a lot of data.']],
+['long long',0,['8 ไบต์','8 bytes'],['ประมาณ ±9.2 ล้านล้านล้าน','about ±9.2 × 10¹⁸'],['น้ำที่สูบสะสม เป็นลิตร','Total water pumped, in litres'],'long long liters = 3000000000LL;','%lld',['3,000 ล้านลิตร ใส่ int ไม่ได้ เพราะเกิน 2,147 ล้าน','3 billion litres does not fit in int, whose limit is about 2.147 billion.']],
+['unsigned char',0,['1 ไบต์','1 byte'],['0 ถึง 255','0 to 255'],['ประตูน้ำเปิดกี่เปอร์เซ็นต์','Gate opening, in percent'],'unsigned char gate = 75;','%hhu',['ค่า 255 บวก 1 จะวนกลับเป็น 0','255 plus 1 wraps around to 0.']],
+['double',1,['8 ไบต์','8 bytes'],['แม่นราว 15 หลัก','about 15 digits'],['ระดับน้ำ','Water level'],'double level = 1.80;','%.2f',['ใช้เป็นตัวแรกเสมอเมื่อวัดของ ตอนรับค่าด้วย scanf ใช้ %lf','Your first choice for measuring. With scanf, use %lf.']],
+['float',1,['4 ไบต์','4 bytes'],['แม่นราว 6 หลัก','about 6 digits'],['ปริมาณฝนจากเซนเซอร์เล็ก','Rain from a small sensor'],'float rain = 35.5f;','%.1f',['เก็บ 1234567.89 แล้วพิมพ์ จะได้ 1234567.88 ถ้าใช้ double จะได้ 1234567.89','Store 1234567.89 and it prints 1234567.88. With double it prints 1234567.89.']],
+['char',2,['1 ไบต์','1 byte'],['ตัวอักษร 1 ตัว','one character'],['รหัสโซนของสถานี','Station zone letter'],"char zone = 'A';",'%c',["ใช้เครื่องหมาย ' เดี่ยว เครื่องเก็บเป็นเลข 65","Use single quotes. The computer stores the number 65."]]];
+const FM=document.querySelectorAll('.fam');
+function ty(){const x=T[tt],c=$('tc');FM.forEach(f=>f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===tt)));c.textContent='';
+ const k=el('p');k.append(el('code','cl',x[5]));const a=el('p');a.append(el('b','',['ขนาด ','Size ']),L(x[2])+' · ',el('b','',['ช่วงค่า ','Range ']),L(x[3]));const f=el('p');f.append(el('b','',['แสดงผลด้วย ','Print with ']),el('code','',x[6]));c.append(el('strong','',x[4]),k,a,f,el('p','',x[7]))}
+T.forEach((x,i)=>{const b=el('button','',x[0]);b.type='button';b.dataset.i=i;b.addEventListener('click',()=>{tt=i;ty()});FM[x[1]].append(b)});
+const Q=[
+[['ประตูน้ำปิดอยู่หรือไม่','Is the gate closed?'],'bool',['ตอบได้แค่ใช่หรือไม่ใช่','Only yes or no.']],
+[['ไฟเตือนติดอยู่ไหม','Is the warning light on?'],'bool',['ติดหรือไม่ติด มี 2 ทาง','On or off: two choices.']],
+[['จำนวนคนเฝ้าสถานี','Number of staff on duty'],'int',['คนนับได้ ไม่มีครึ่งคน','You count people. No half person.']],
+[['จำนวนครั้งที่ปั๊มเปิดวันนี้','Number of pump starts today'],'int',['นับเป็นครั้ง จึงเป็นจำนวนเต็ม','Counted in whole times.']],
+[['ความลึกคลอง 3.25 เมตร','Canal depth: 3.25 m'],'double',['เป็นค่าที่วัด มีทศนิยม','A measured value with decimals.']],
+[['ปริมาณฝน 35.5 มม.','Rainfall: 35.5 mm'],'double',['เป็นค่าที่วัด มีทศนิยม','A measured value with decimals.']],
+[['ชื่อคลอง','Name of the canal'],'char[]',['เป็นตัวอักษรเรียงต่อกัน','Letters in a row.']],
+[['เบอร์โทรของสถานี','Station phone number'],'char[]',['หน้าตาเป็นเลข แต่ไม่เอาไปคำนวณ และขึ้นต้นด้วย 0','It looks like a number, but you never calculate with it, and it starts with 0.']],
+[['โหมดปั๊ม ปิด อัตโนมัติ หรือสั่งเอง','Pump mode: off, auto or manual'],'enum',['มีตัวเลือกตายตัว เลือกได้ทีละแบบ','A fixed list. You pick one at a time.']],
+[['สีไฟสัญญาณ เขียว เหลือง หรือแดง','Signal colour: green, yellow or red'],'enum',['มีตัวเลือกตายตัว 3 แบบ','A fixed list of 3 choices.']],
+[['ระดับน้ำ 24 ค่า ใน 1 วัน เก็บรวมไว้ที่เดียว','24 water levels in one day, kept together'],'array',['มี 24 ค่า จึงใช้ array โดยแต่ละช่องเป็น double เขียนว่า double level[24];','24 values, so use an array. Each slot is a double: double level[24];']],
+[['ปริมาณฝน 7 ค่า ใน 7 วัน เก็บรวมไว้ที่เดียว','7 rainfall values for 7 days, kept together'],'array',['มี 7 ค่า จึงใช้ array โดยแต่ละช่องเป็น double เขียนว่า double rain[7];','7 values, so use an array. Each slot is a double: double rain[7];']],
+[['ข้อมูลปั๊ม 1 ตัว มียี่ห้อ กำลัง และสถานะ','One pump: brand, power and status'],'struct',['ต่างชนิดกัน แต่เป็นเรื่องของปั๊มตัวเดียว','Different types, all about one pump.']],
+[['ข้อมูลเสา 1 ต้น มีรหัส กว้าง ลึก และสูง','One column: code, width, depth and height'],'struct',['หลายเรื่องของเสาต้นเดียว','Many facts about one column.']]].map(x=>({q:x[0],a:x[1],e:x[2]}));
+window.G=ST.game($('game'),{file:'sim_station.html',items(){const by={};ST.shuffle([...Q]).forEach(q=>(by[q.a]=by[q.a]||[]).push(q));const one=Object.values(by).map(a=>a.pop());return ST.shuffle(one.concat(ST.shuffle(Object.values(by).flat()).slice(0,3)))},
+ opts:[['bool','ใช่ไหม','Yes or no?'],['int','กี่','How many?'],['double','เท่าไร','How much?'],['char[]','ชื่ออะไร','What name?'],['enum','แบบไหน','Which one?'],['array','หลายค่าชนิดเดียว','Many of one type'],['struct','หลายเรื่องของสิ่งเดียว','Many facts, one thing']].map(x=>({id:x[0],s:x[0],l:[x[1],x[2]]})),
+ first:['ยังไม่ใช่ ลองถามตัวเองว่า ข้อมูลนี้ตอบคำถามอะไร','Not yet. Ask yourself: what question does this data answer?'],
+ hint:(it,x)=>it.a==='array'&&x==='double'&&['ใกล้แล้ว ค่าเดียวใช้ double แต่ข้อนี้มีหลายค่า ต้องใช้กล่องที่มีหลายช่อง','Close. One value is a double, but here there are many. Use a box with many slots.']});
+function code(){const v=lv(),z=zone(v);
+$('src').textContent=`#include <stdio.h>
+#include <stdbool.h>
+
+enum Status { NORMAL, WATCH, DANGER };
+
+struct Station {
+    char   name[20];
+    int    pumps;
+    double width;
+    double level[6];
+    double rain;
+    bool   pumpOn;
+    enum Status status;
+};
+
+int main(void) {
+    struct Station s = {"ST-01", 2, 4.00,
+        {${LV.join(', ')}, ${f2(v)}},
+        ${mm()}, false, NORMAL};
+
+    if (s.level[5] >= 2.00)      s.status = DANGER;
+    else if (s.level[5] >= 1.50) s.status = WATCH;
+    s.pumpOn = (s.status != NORMAL);
+
+    printf("%s level=%.2f rain=%.1f\\n",
+           s.name, s.level[5], s.rain);
+    printf("status=%d pumpOn=%d\\n", s.status, s.pumpOn);
+    return 0;
+}`;
+$('out').textContent='ST-01 level='+f2(v)+' rain='+mm()+'\nstatus='+z+' pumpOn='+(z?1:0)}
+ST.copy('cp','src','cm');ST.onLang(()=>{draw();ex();ty()});draw();ex();ty();
+}
+</script>
+</body>
+</html>

@@ -18,23 +18,27 @@
  * เหมาะกันคนทั่วไป ไม่เหมาะกับระบบชำระเงิน/ความปลอดภัยระดับสูง
  */
 window.LAB_CONFIG = {
-  version: 2,
-  updatedNote: 'เริ่มต้น: เปิดถึงห้องที่ 1 (unlockLevel=1) ห้องอื่นรอผู้ดูแลเลื่อนระดับ',
+  version: 3,
+  updatedNote: 'ภาค 2/2569 ใช้คู่กับหนังสือชุดที่ 1 (บทที่ 1-3) เปิดห้อง 1-6',
 
-  // ระดับที่ปลดล็อก: 1 = เปิดเฉพาะห้องแรก, 9 = เปิดครบทุกห้อง
-  unlockLevel: 1,
+  // ระดับที่ปลดล็อก: 1 = เปิดเฉพาะห้องแรก, 12 = เปิดครบทุกห้อง
+  // แผนภาค 2/2569: 8 ม.ค. = 6 (บท 1-3) · 10 ม.ค. = 9 (บท 4-5) · 24 ม.ค. = 11 (บท 10, 7) · 5 ก.พ. = 12 (บท 11)
+  unlockLevel: 6,
 
   // ลำดับห้องทดลอง (ใช้เทียบกับ unlockLevel) — ห้ามสลับลำดับ
   order: [
     'sim_memory_speed.html',      // 1
     'sim_network_map.html',       // 2  (เพิ่ม 1 ส.ค. 69: เครือข่าย LAN/MAN/WAN + Input/Process/Output — บทที่ 1)
     'sim_compile_interpret.html', // 3  (เพิ่ม 1 ส.ค. 69: Compiler vs Interpreter — บทที่ 2)
-    'sim_overflow.html',          // 4
-    'sim_precedence.html',        // 5
-    'sim_trace.html',             // 6
-    'sim_flowchart.html',         // 7 (ปรับ 1 ส.ค. 69: ย้ายมาก่อน array_train เพราะตารางสอนใหม่สอน Flowchart ในวันที่ 3 ช่วงเช้า ก่อนอาร์เรย์ในช่วงบ่ายวันเดียวกัน)
-    'sim_array_train.html',       // 8
-    'sim_sort.html'               // 9
+    'sim_station.html',           // 4  (เพิ่ม 30 ธ.ค. 69: สถานีสูบน้ำ ST-01 กับชนิดข้อมูล — บทที่ 3 หัวข้อ 3.2)
+    'sim_ascii.html',             // 5  (เพิ่ม 29 ธ.ค. 69: เครื่องถอดรหัส ASCII — บทที่ 3 หัวข้อ 3.4)
+    'sim_overflow.html',          // 6
+    'sim_precedence.html',        // 7
+    'sim_station2.html',          // 8  (เพิ่ม 30 ธ.ค. 69: สถานีสูบน้ำ ภาค 2 ฝึก if — บทที่ 5 หัวข้อ 5.2)
+    'sim_trace.html',             // 9
+    'sim_flowchart.html',         // 10 (ปรับ 1 ส.ค. 69: ย้ายมาก่อน array_train เพราะตารางสอนใหม่สอน Flowchart ในวันที่ 3 ช่วงเช้า ก่อนอาร์เรย์ในช่วงบ่ายวันเดียวกัน)
+    'sim_array_train.html',       // 11
+    'sim_sort.html'               // 12
   ],
 
   // ล็อกรหัส + ป้ายราคา รายห้อง (ค่าเริ่มต้น: ไม่ล็อก ทุกห้องฟรี)
@@ -42,8 +46,11 @@ window.LAB_CONFIG = {
     'sim_memory_speed.html':      { locked: false, code: '', price: 'ฟรี' },
     'sim_network_map.html':       { locked: false, code: '', price: 'ฟรี' },
     'sim_compile_interpret.html': { locked: false, code: '', price: 'ฟรี' },
+    'sim_station.html':           { locked: false, code: '', price: 'ฟรี' },
+    'sim_ascii.html':             { locked: false, code: '', price: 'ฟรี' },
     'sim_overflow.html':          { locked: false, code: '', price: 'ฟรี' },
     'sim_precedence.html':        { locked: false, code: '', price: 'ฟรี' },
+    'sim_station2.html':          { locked: false, code: '', price: 'ฟรี' },
     'sim_trace.html':             { locked: false, code: '', price: 'ฟรี' },
     'sim_array_train.html':       { locked: false, code: '', price: 'ฟรี' },
     'sim_flowchart.html':         { locked: false, code: '', price: 'ฟรี' },

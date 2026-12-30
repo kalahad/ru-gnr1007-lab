@@ -147,6 +147,18 @@ footer b{color:var(--navy-dark);}
   .toolbar{flex-direction:column;align-items:stretch;}
 }
 
+/* ---------- ใช้คู่กับหนังสือ ---------- */
+.bookPair{background:#fff;border-radius:18px;padding:24px 26px;margin:0 0 26px;box-shadow:0 10px 30px rgba(22,48,108,.15);}
+.bookPair h2{margin:0 0 6px;color:var(--navy);font-size:1.25rem;}
+.bookPair p{margin:0;line-height:1.75;}
+.bookPair ol{list-style:none;margin:14px 0;padding:0;}
+.bookPair li{display:flex;gap:16px;padding:12px 0;border-top:1px solid #dfe4f0;}
+.bookPair .bkSec{flex:0 0 52px;font-weight:800;font-size:1.3rem;color:var(--navy);line-height:1.5;}
+.bookPair li a,.bookPair li span:not(.bkSec){font-weight:800;color:var(--navy);display:inline-block;padding:4px 0;}
+.bookPair li a{text-decoration:underline;text-underline-offset:3px;}
+.bookPair li p{font-size:.92rem;}
+.bookPair .bkNote{font-size:.88rem;color:var(--muted);}
+
 /* ---------- Lab state: closed / locked / price ---------- */
 .labCard.closedCard{opacity:.62;}
 .closedBanner{position:absolute;top:16px;right:16px;background:var(--danger);color:#fff;font-size:.68rem;font-weight:800;padding:4px 11px;border-radius:14px;box-shadow:0 3px 8px rgba(0,0,0,.25);}
@@ -237,15 +249,15 @@ footer b{color:var(--navy-dark);}
     <div class="heroTitle">
       <span class="kicker"><span class="dot"></span> INTERACTIVE LAB · เล่นได้จริงในเบราว์เซอร์</span>
       <h1>ห้องทดลองเสมือนจริง<br><span>พิชิตข้อสอบ กว. Computer Programming</span></h1>
-      <p>รวม 9 สื่อโต้ตอบที่แปลงหัวข้อยากให้กลายเป็นเกมส์ ลองจัดหมวดหมู่เครือข่าย ดูโรงงานแปลภาษาแข่งกันสด ๆ เปลี่ยนค่าตัวแปรจนเกิด Overflow หรือพาหุ่นยนต์เดินตาม Flowchart ด้วยตัวเอง — ไม่ต้องติดตั้งอะไร กดลิงก์แล้วเล่นได้ทันที</p>
+      <p>รวม 10 สื่อโต้ตอบที่แปลงหัวข้อยากให้กลายเป็นเกม ลองจัดหมวดหมู่เครือข่าย ดูโรงงานแปลภาษาแข่งกันสด ๆ เปลี่ยนค่าตัวแปรจนเกิด Overflow หรือพาหุ่นยนต์เดินตาม Flowchart ด้วยตัวเอง — ไม่ต้องติดตั้งอะไร กดลิงก์แล้วเล่นได้ทันที</p>
     </div>
     <div class="heroStats">
-      <div class="statCard"><div class="num">9</div><div class="lbl">ห้องทดลอง</div></div>
+      <div class="statCard"><div class="num">12</div><div class="lbl">ห้องทดลอง</div></div>
       <div class="statCard"><div class="num">8</div><div class="lbl">บทสำคัญที่ครอบคลุม</div></div>
       <div class="statCard"><div class="num">0%</div><div class="lbl">ต้องติดตั้ง</div></div>
     </div>
     <div class="progressWrap">
-      <div class="plabel"><span>ความคืบหน้าการสำรวจของคุณ</span><span id="progressText">0 / 9 ห้อง</span></div>
+      <div class="plabel"><span>ความคืบหน้าการสำรวจของคุณ</span><span id="progressText">0 / 12 ห้อง</span></div>
       <div class="progressBarOuter"><div class="progressBarInner" id="progressBar"></div></div>
     </div>
   </div>
@@ -253,9 +265,16 @@ footer b{color:var(--navy-dark);}
 
 <div class="wrap">
 
+  <section class="bookPair" aria-labelledby="bkH">
+    <h2 id="bkH">เปิดหนังสือคู่กับเว็บนี้</h2>
+    <p class="bkLead">หนังสือ “มือใหม่หัด C” การเขียนโปรแกรมคอมพิวเตอร์ด้วยภาษาซีสำหรับผู้เริ่มต้น ทำ 3 ขั้นทุกห้อง <b>อ่านหัวข้อ</b> แล้ว<b>ลองในเว็บ</b> แล้ว<b>กลับไปเติมในหนังสือ</b></p>
+    <ol id="bookRows"></ol>
+    <p class="bkNote">ห้องของบทถัดไปจะเปิดตามกำหนดการเรียน</p>
+  </section>
+
   <div class="toolbar">
     <div class="filterChips" id="filterChips">
-      <button data-f="all" class="active">ทั้งหมด (9)</button>
+      <button data-f="all" class="active">ทั้งหมด (12)</button>
       <button data-f="high2">น้ำหนักสูงมาก</button>
       <button data-f="high">น้ำหนักสูง</button>
       <button data-f="mid">น้ำหนักกลาง</button>
@@ -269,7 +288,7 @@ footer b{color:var(--navy-dark);}
     <h2>วิธีใช้งาน</h2>
     <ol>
       <li><b>สำหรับผู้สอน:</b> เปิดไฟล์ที่ต้องการฉายบนโปรเจกเตอร์ระหว่างสอนได้ทุกช่วง — ทุกห้องมีปุ่มโต้ตอบ ให้นักศึกษาช่วยตอบหน้าชั้นได้เลย</li>
-      <li><b>สำหรับนักศึกษา:</b> เปิดทบทวนด้วยตนเองก่อนสอบ แต่ละห้องมีแบบทดสอบท้ายบทพร้อมเฉลยทันที</li>
+      <li><b>สำหรับนักศึกษา:</b> สแกน QR ในหนังสือจะเข้าห้องที่ตรงกับหัวข้อนั้นทันที หรือเปิดทบทวนด้วยตนเองก่อนสอบ แต่ละห้องมีแบบทดสอบท้ายบทพร้อมเฉลยทันที</li>
       <li><b>ปลดล็อกด้วยการทำคะแนน:</b> ทำคะแนนใน "โหมดท้าทาย" ของแต่ละห้องให้ถึง 80% เพื่อปลดล็อกห้องถัดไปโดยอัตโนมัติ (ไล่จากห้อง 1 → 2 → 3 ...) — บันทึกความคืบหน้าไว้ในเบราว์เซอร์ของผู้เรียนเอง</li>
       <li><b>ออฟไลน์ได้:</b> ทุกไฟล์ทำงานได้โดยไม่ต้องต่ออินเทอร์เน็ต (ฟอนต์จะสลับเป็นฟอนต์ไทยของระบบโดยอัตโนมัติ)</li>
       <li><b>ความคืบหน้า:</b> ระบบจะจำห้องที่เคยเข้าชมไว้ในเบราว์เซอร์นี้ (ไม่มีการเก็บข้อมูลขึ้นเซิร์ฟเวอร์)</li>
@@ -280,7 +299,7 @@ footer b{color:var(--navy-dark);}
   <footer>
     พัฒนาโดย <b>ผศ.ดร.กุลวลัญช์ วรุณสิน</b> | สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยรามคำแหง<br>
     เตรียมสอบใบอนุญาตภาคีวิศวกร (กว.) วิชา Computer Programming | GNR 1007
-    <span style="display:block;margin-top:6px;font-size:.92em;opacity:.92">ห้องทดลองเสมือน GNR1007 v4.1 · <a href="https://kalahad.github.io/gnr1007/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">ศูนย์รวมเครื่องมือ GNR1007</a></span>
+    <span style="display:block;margin-top:6px;font-size:.92em;opacity:.92">ห้องทดลองเสมือน GNR1007 v5.3 · <a href="https://kalahad.github.io/gnr1007/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">ศูนย์รวมเครื่องมือ GNR1007</a></span>
 </footer>
 
 </div>
@@ -335,55 +354,73 @@ footer b{color:var(--navy-dark);}
 <script>
 const LABS = [
   {
-    file:'sim_memory_speed.html', chapter:'บทที่ 1', session:'วันที่ 1',
+    file:'sim_memory_speed.html', chapter:'บทที่ 1',
     icon:'🏎️', title:'แข่งความเร็วหน่วยความจำ',
     desc:'ดูภาพเคลื่อนไหวการแข่งขันความเร็ว Register vs Cache vs RAM vs HDD แบบเห็นภาพจริง พร้อมตารางเปรียบเทียบความจุ-ราคา',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_network_map.html', chapter:'บทที่ 1', session:'วันที่ 1',
+    file:'sim_network_map.html', chapter:'บทที่ 1',
     icon:'🌐', title:'แผนที่เครือข่าย (LAN/MAN/WAN)',
     desc:'ภารกิจจัดหมวดหมู่เครือข่ายจากสถานการณ์จริง 10 ข้อ พร้อมรอบโบนัสจัดหมวด Input/Process/Output ของอุปกรณ์คอมพิวเตอร์',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_compile_interpret.html', chapter:'บทที่ 2', session:'วันที่ 1',
+    file:'sim_compile_interpret.html', chapter:'บทที่ 2',
     icon:'🏭', title:'โรงงานแปลภาษา (Compiler vs Interpreter)',
     desc:'ดูโรงงาน 2 สาย ทำงานแข่งกันสด ๆ — Compiler แปลทั้งหมดก่อนแล้วรัน ส่วน Interpreter แปล+รันทีละบรรทัด ลองสลับโหมด "มี error" ดูความต่างที่ข้อสอบชอบถาม',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_overflow.html', chapter:'บทที่ 3', session:'วันที่ 1',
+    file:'sim_station.html', chapter:'บทที่ 3',
+    icon:'🌊', title:'สถานีสูบน้ำ ST-01 (ชนิดข้อมูล)',
+    desc:'เลื่อนระดับน้ำ แตะอุปกรณ์ แล้วดูว่าข้อมูลแต่ละอย่างใช้ชนิดใดใน C ลองใส่ผิดกล่อง และทำภารกิจเลือกชนิด 10 ข้อ',
+    weight:'high', weightLabel:'น้ำหนักสูง'
+  },
+  {
+    file:'sim_ascii.html', chapter:'บทที่ 3',
+    icon:'🔤', title:'เครื่องถอดรหัส ASCII',
+    desc:'พิมพ์ชื่อเล่นแล้วดูว่าคอมพิวเตอร์เห็นเป็นเลขอะไร แปลงเลขกลับเป็นข้อความ และเล่นเกมถอดรหัสลับ 5 คำ',
+    weight:'high', weightLabel:'น้ำหนักสูง'
+  },
+  {
+    file:'sim_overflow.html', chapter:'บทที่ 3',
     icon:'🔢', title:'จำลอง Overflow ของตัวแปร',
     desc:'ลองเพิ่มค่า signed/unsigned char ไปเรื่อยๆ จนวนกลับ (Overflow) ดูบิตจริงระดับ 8 บิตแบบเรียลไทม์',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_precedence.html', chapter:'บทที่ 4', session:'วันที่ 1',
+    file:'sim_precedence.html', chapter:'บทที่ 4',
     icon:'🧮', title:'ลำดับการคำนวณ (Precedence)',
     desc:'พิมพ์นิพจน์ C ของคุณเอง แล้วดูลำดับการคำนวณจริงทีละขั้น พร้อมไฮไลต์ว่าเครื่องหมายใดทำงานก่อน-หลัง',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_trace.html', chapter:'บทที่ 5', session:'วันที่ 2',
+    file:'sim_station2.html', chapter:'บทที่ 5',
+    icon:'🚪', title:'สถานีสูบน้ำ ภาค 2 (ตัดสินใจด้วย if)',
+    desc:'เลื่อนระดับน้ำสองฝั่ง ดูว่า if, else if, else เดินทางไหน เติมเงื่อนไขเองแล้วทดสอบ และสั่งสถานี 10 ข้อ มีภาษาอังกฤษและโหมดมืด',
+    weight:'high2', weightLabel:'น้ำหนักสูงมาก'
+  },
+  {
+    file:'sim_trace.html', chapter:'บทที่ 5',
     icon:'🔍', title:'ตารางทดค่า (Code Tracing)',
     desc:'วางโค้ด C ของคุณเอง (if/for/while/printf) แล้วกด Step ทีละบรรทัด ระบบสร้างตารางทดค่าให้อัตโนมัติ',
     weight:'high2', weightLabel:'น้ำหนักสูงมาก'
   },
   {
-    file:'sim_flowchart.html', chapter:'บทที่ 10', session:'วันที่ 3',
+    file:'sim_flowchart.html', chapter:'บทที่ 10',
     icon:'🤖', title:'Flowchart พาหุ่นยนต์กลับบ้าน',
     desc:'ลาก/คลิกบล็อก Process และ Decision ประกอบเป็นโปรแกรม แล้วรันหุ่นยนต์เดินตามผังจริงบนกริด',
     weight:'high', weightLabel:'น้ำหนักสูง'
   },
   {
-    file:'sim_array_train.html', chapter:'บทที่ 7', session:'วันที่ 3',
+    file:'sim_array_train.html', chapter:'บทที่ 7',
     icon:'🚂', title:'ขบวนรถไฟอาร์เรย์',
     desc:'อาร์เรย์คือขบวนรถไฟที่ index เริ่มที่ 0 เสมอ — ลองเข้าถึง index เกินขอบเขตดูว่าเกิด Out of Bounds อย่างไร',
     weight:'mid', weightLabel:'น้ำหนักกลาง'
   },
   {
-    file:'sim_sort.html', chapter:'บทที่ 11', session:'วันที่ 4',
+    file:'sim_sort.html', chapter:'บทที่ 11',
     icon:'🥞', title:'Bubble Sort & Stack/Queue',
     desc:'ดู Bubble Sort เรียงแพนเค้กทีละขั้นพร้อม pseudocode ไฮไลต์ และทดลอง Stack (LIFO) กับ Queue (FIFO) ด้วยตนเอง',
     weight:'mid', weightLabel:'น้ำหนักกลาง'
@@ -443,6 +480,16 @@ function updateProgress(){
   });
 }
 
+// ป้ายบอกหัวข้อในหนังสือ (ข้อมูลอยู่ที่ BOOK ใน lab-core.js)
+function bookLabel(lab){ const b = LabCore.BOOK[lab.file]; return lab.chapter + (b && b.sec ? ' หัวข้อ ' + b.sec : ''); }
+function renderBook(){
+  const host = document.getElementById('bookRows');
+  host.innerHTML = LABS.filter(l => LabCore.BOOK[l.file] && LabCore.BOOK[l.file].sec).map(l=>{
+    const b = LabCore.BOOK[l.file], open = isOpenAtPreview(l.file);
+    const name = open ? `<a href="${l.file}">${l.title}</a>` : `<span>${l.title} (ยังไม่เปิด)</span>`;
+    return `<li><span class="bkSec">${b.sec}</span><div>${name}<p>${b.go} แล้ว${b.back}</p></div></li>`;
+  }).join('');
+}
 const grid = document.getElementById('grid');
 function renderGrid(filter){
   currentFilter = filter || 'all';
@@ -480,7 +527,7 @@ function renderGrid(filter){
       <div class="top">
         <span class="visited">✔ เข้าชมแล้ว</span>
         ${!isOpen ? '<span class="closedBanner">ห้องที่ '+ord+' · ยังไม่เปิด</span>' : ''}
-        <div class="chapterTag">ห้องที่ ${ord} · ${lab.chapter} · สอน${lab.session}</div>
+        <div class="chapterTag">ห้องที่ ${ord} · ${bookLabel(lab)}</div>
         <div class="icon">${lab.icon}</div>
         <h3 class="title">${lab.title}</h3>
       </div>
@@ -543,6 +590,7 @@ function renderGrid(filter){
   });
 }
 renderGrid('all');
+renderBook();
 updateProgress();
 
 document.getElementById('filterChips').addEventListener('click', (e)=>{

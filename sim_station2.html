@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทที่ 5: สถานีสูบน้ำ ภาค 2 ตัดสินใจด้วย if | GNR 1007</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="station-common.css">
+<style>.labGate{position:fixed;inset:0;background:linear-gradient(135deg,rgba(10,26,64,.97),rgba(22,48,108,.97));z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.labGateBox{background:#fff;border-radius:20px;padding:34px 30px;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.labGateIcon{font-size:3rem;margin-bottom:10px;}
+.labGateBox h2{color:#0d1f4d;font-size:1.15rem;margin:0 0 10px;}
+.labGateBox p{color:var(--muted);font-size:.88rem;line-height:1.7;margin:0 0 16px;}
+#labGateCodeBox input{width:100%;padding:10px 14px;border-radius:10px;border:2px solid #d7deee;font-family:'Courier New',monospace;font-size:.95rem;text-align:center;margin-bottom:10px;box-sizing:border-box;}
+#labGateCodeBox button{width:100%;background:#16306C;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit;}
+#labGateCodeBox button:hover{background:#24408a;}
+.labGateBack{display:inline-block;margin-top:16px;color:#16306C;font-weight:700;font-size:.82rem;text-decoration:none;}
+.labGateBack:hover{text-decoration:underline;}
+</style>
+<script src="station-common.js"></script>
+</head>
+<body>
+<div id="labGate" class="labGate" style="display:none">
+  <div class="labGateBox">
+    <div class="labGateIcon" id="labGateIcon">🔒</div>
+    <h2 id="labGateTitle">ห้องนี้ปิดให้บริการชั่วคราว</h2>
+    <p id="labGateMsg">ผู้สอนปิดการเข้าใช้งานห้องทดลองนี้ชั่วคราว</p>
+    <div id="labGateCodeBox" style="display:none">
+      <input type="text" id="labGateCodeInput" placeholder="กรอกรหัสเข้าใช้งาน" autocomplete="off">
+      <button id="labGateUnlockBtn">ปลดล็อก</button>
+      <p id="labGateCodeErr" style="display:none;color:#c0392b;font-size:.78rem;margin-top:8px;font-weight:700">รหัสไม่ถูกต้อง ลองใหม่อีกครั้ง</p>
+    </div>
+    <a href="index.html" class="labGateBack">← กลับหน้ารวมห้องทดลอง</a>
+  </div>
+</div>
+<script src="labs-config.js"></script>
+<script src="lab-core.js"></script>
+<script>ST.book='<b>Use with the Thai textbook, chapter 5, section 5.2</b><ol><li>Read section 5.2 first</li><li>Move both sliders until you find all 3 paths</li><li>Write the 3 conditions in the notes box of section 5.2</li></ol>';document.addEventListener('DOMContentLoaded',function(){ LabCore.initGate('sim_station2.html'); });</script>
+<header><div class="hd"><div><a href="index.html" data-en="Back to all labs">กลับหน้ารวมห้องทดลอง</a><h1 data-en="Pumping station, part 2">สถานีสูบน้ำ ภาค 2</h1><p data-en="Teach a program to decide with if">สอนโปรแกรมให้ตัดสินใจด้วย if</p></div><div class="tools"><button type="button" id="bLang">English</button><button type="button" id="bTheme">โหมดมืด</button></div></div></header>
+<nav id="toc" aria-label="หัวข้อในหน้านี้"><div><span id="tocn"></span><div class="links"><a href="#part1" data-en="1 Run it">1 คุมสถานี</a><a href="#part2" data-en="2 Small slips">2 เขียนผิดนิดเดียว</a><a href="#part3" data-en="3 Conditions">3 เติมเงื่อนไข</a><a href="#part4" data-en="4 Mission">4 ภารกิจ 10 ข้อ</a><a href="#part5" data-en="5 Code">5 โค้ดจริง</a></div></div></nav>
+<div class="wrap">
+<section id="part1"><h2 data-en="1. You run the station">1. คุณเป็นคนคุมสถานี</h2>
+<p data-en="This time the river moves too. Slide both sides and watch which path the program takes. Find all 3.">ภาคนี้แม่น้ำขึ้นลงได้แล้ว ลองเลื่อนทั้งสองฝั่ง แล้วดูว่าโปรแกรมเดินไปทางไหน หาให้ครบ 3 ทาง</p>
+<div class="two"><div><div id="sc"></div><div class="sl"><label for="cn" data-en="Canal">คลอง</label><input type="range" id="cn" min="0.5" max="2.4" step="0.05" value="1.2"><output id="cno"></output><label for="rv" data-en="River">แม่น้ำ</label><input type="range" id="rv" min="0.5" max="2.4" step="0.05" value="2"><output id="rvo"></output></div>
+<div class="res" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span data-en="Gate">ประตูน้ำ</span><b id="g1"></b></div><div><span data-en="Pump">ปั๊ม</span><b id="g2"></b></div></div></div>
+<div><pre id="br"></pre><ul class="ev" id="ev"></ul></div></div><div class="card" id="why" aria-live="polite"></div><div class="found" id="fd"></div>
+<div class="note" data-en="The 1.50 m limit is made up for learning, and both levels are measured from the same reference point. Real stations use more conditions.">เกณฑ์ 1.50 เมตร เป็นตัวเลขสมมติเพื่อการเรียน และวัดระดับทั้งสองฝั่งจากจุดอ้างอิงเดียวกัน สถานีจริงมีเงื่อนไขมากกว่านี้</div></section>
+<section id="part2"><h2 data-en="2. A small slip changes the result">2. เขียนผิดนิดเดียว ผลเปลี่ยน</h2>
+<h3 class="ex" data-en="Which question comes first? (canal 1.80 m, river 1.20 m)">ถามข้อไหนก่อนดี (คลอง 1.80 ม. แม่น้ำ 1.20 ม.)</h3>
+<div class="row" id="x1"><button type="button" data-v="0" data-en="River first">ถามแม่น้ำก่อน</button><button type="button" data-v="1" data-en="Canal first">ถามน้ำในคลองก่อน</button></div><pre id="xc" style="margin-top:12px"></pre><div class="say" id="xs" role="status"></div>
+<h3 class="ex" data-en="Canal exactly 1.50 m, river 2.10 m. &amp;gt;= or &amp;gt; ?">น้ำในคลอง 1.50 ม. พอดี แม่น้ำ 2.10 ม. ใช้ &gt;= หรือ &gt;</h3>
+<div class="row" id="x2"><button type="button" data-v="0">canal &gt;= 1.50</button><button type="button" data-v="1">canal &gt; 1.50</button></div><div class="say" id="ys" role="status"></div></section>
+<section id="part3"><h2 data-en="3. Complete the conditions">3. เติมเงื่อนไขเอง</h2><p data-en="Choose the operators, then test them on 5 situations.">เลือกเครื่องหมายให้ถูก แล้วกดทดสอบกับ 5 สถานการณ์</p>
+<div class="fill"><div>if (river <select id="o1" aria-label="operator 1"><option value="">?</option><option>&lt;</option><option>&gt;</option><option>==</option></select> canal)</div><div>&nbsp;&nbsp;&nbsp;&nbsp;gateOpen = true;</div><div>else if (canal <select id="o2" aria-label="operator 2"><option value="">?</option><option>&gt;</option><option>&gt;=</option><option>&lt;</option></select> 1.50)</div><div>&nbsp;&nbsp;&nbsp;&nbsp;pumpOn = true;</div></div>
+<div class="row"><button class="p" type="button" id="rt" data-en="Test">ทดสอบ</button></div><div id="tb"></div><div class="say" id="ts" role="status"></div></section>
+<section id="part4"><h2 data-en="4. Mission: give the right order, 10 questions">4. ภารกิจ 10 ข้อ สั่งสถานีให้ถูก</h2><div id="game"></div></section>
+<section id="part5"><h2 data-en="5. The real code">5. โค้ดจริง</h2><p data-en="The values follow the sliders in part 1. Run it, then change the numbers yourself.">ค่าในโค้ดเปลี่ยนตามตัวเลื่อนในข้อ 1 คัดลอกไปรัน แล้วลองแก้ตัวเลขเอง</p><pre id="src" tabindex="0"></pre><div class="row"><button class="p" type="button" id="cp" data-en="Copy code">คัดลอกโค้ด</button></div><div class="say" id="cm" role="status"></div><p data-en="&lt;b&gt;Expected output&lt;/b&gt;"><b>ผลที่ควรได้</b></p><pre id="out"></pre></section>
+</div>
+<footer><span data-en="GNR 1007 · Faculty of Engineering, Ramkhamhaeng University">GNR 1007 การเขียนโปรแกรมคอมพิวเตอร์สำหรับวิศวกรโยธา · คณะวิศวกรรมศาสตร์ มหาวิทยาลัยรามคำแหง</span><br><span data-en="GNR1007 virtual lab v5.3">ห้องทดลองเสมือน GNR1007 v5.3</span> · <a href="https://kalahad.github.io/gnr1007/" data-en="GNR1007 tool hub">ศูนย์รวมเครื่องมือ GNR1007</a></footer>
+<script>
+{
+const {L,$,el,say}=ST,f2=v=>v.toFixed(2),M=v=>f2(v)+L([' ม.',' m']);
+const path=(c,r)=>r<c?0:c>=1.5?1:2;let x1=0,x2=0,rows=null;const got=[false,false,false];
+const N=[['เปิดประตู','Open the gate'],['เปิดปั๊ม','Run the pump'],['ปิดประตู รอดู','Close the gate and wait']];
+const W=[['แม่น้ำต่ำกว่าคลอง เปิดประตูให้น้ำไหลออกเอง ไม่ต้องใช้ปั๊ม','The river is lower than the canal. Open the gate and let the water flow out. No pump needed.'],
+['แม่น้ำไม่ต่ำกว่าคลอง และน้ำในคลองถึงเกณฑ์ ปิดประตูกันน้ำย้อน แล้วใช้ปั๊ม','The river is not lower and the canal has reached the limit. Close the gate to stop backflow, then pump.'],
+['แม่น้ำไม่ต่ำกว่าคลอง แต่น้ำในคลองยังน้อย ปิดประตูกันน้ำย้อน ยังไม่ต้องเปิดปั๊ม','The river is not lower, but the canal is still low. Close the gate to stop backflow. No pump yet.']];
+const paint=ST.scene($('sc'),{cap1:['คลอง','Canal']});
+const BR=['if (river < canal) {\n    gateOpen = true;\n    pumpOn = false;\n}','else if (canal >= 1.50) {\n    gateOpen = false;\n    pumpOn = true;\n}','else {\n    gateOpen = false;\n    pumpOn = false;\n}'];
+BR.forEach(x=>$('br').append(el('span','br',x)));
+const cn=()=>+$('cn').value,rv=()=>+$('rv').value;let moved=false;
+function draw(){const c=cn(),r=rv(),k=path(c,r);if(moved)got[k]=true;
+ paint({canal:c,river:r,rain:22,zone:c>=2?2:c>=1.5?1:0,pump:k===1,gate:k===0});
+ $('cno').textContent=M(c);$('rvo').textContent=M(r);$('g1').textContent=L(k===0?['เปิด','Open']:['ปิด','Closed']);$('g2').textContent=L(k===1?['เดิน','On']:['หยุด','Off']);
+ [...$('br').children].forEach((b,i)=>b.classList.toggle('on',i===k));
+ const tf=b=>L(b?['จริง','true']:['เท็จ','false']),ev=$('ev');ev.textContent='';const add=(a,b,z)=>{const l=el('li');l.append(el('code','',a),el('span','',b),el('b',z,b==='—'?'':0));l.lastChild.textContent=z===null?L(['ไม่ต้องถามแล้ว','not asked']):tf(z);l.lastChild.className=z?'ok':z===null?'':'bad';ev.append(l)};
+ add('river < canal',f2(r)+' < '+f2(c),r<c);add('canal >= 1.50',f2(c)+' >= 1.50',r<c?null:c>=1.5);
+ const w=$('why');w.textContent='';w.append(el('strong','',N[k]),el('p','',W[k]));
+ const fd=$('fd');fd.textContent='';N.forEach((n,i)=>fd.append(el('div',got[i]?'got':'',got[i]?['เจอแล้ว '+n[0],'Found: '+n[1]]:[`ทางที่ ${i+1} ยังไม่เจอ`,`Path ${i+1}: not found`])));code()}
+['cn','rv'].forEach(i=>$(i).addEventListener('input',()=>{moved=true;draw()}));
+const XC=['if (river < canal)\n    gateOpen = true;\nelse if (canal >= 1.50)\n    pumpOn = true;','if (canal >= 1.50)\n    pumpOn = true;\nelse if (river < canal)\n    gateOpen = true;'];
+function ex(){['x1','x2'].forEach((h,j)=>$(h).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===[x1,x2][j])));$('xc').textContent=XC[x1];
+ x1?say($('xs'),['ปั๊มเดินทั้งที่ไม่จำเป็น เปลืองไฟ เพราะข้อแรกเป็นจริงแล้ว โปรแกรมจึงไม่ถามเรื่องแม่น้ำเลย','The pump runs for nothing and wastes power. The first condition is true, so the program never asks about the river.'],'bad'):say($('xs'),['ประตูเปิด น้ำไหลออกเอง ปั๊มหยุด ไม่เปลืองไฟ','The gate opens, the water drains by itself and the pump stays off.'],'ok');
+ x2?say($('ys'),['1.50 > 1.50 เป็นเท็จ ปั๊มไม่เดิน ทั้งที่น้ำถึงเกณฑ์แล้ว','1.50 > 1.50 is false. The pump stays off although the water has reached the limit.'],'bad'):say($('ys'),['1.50 >= 1.50 เป็นจริง ปั๊มเดินทันทีที่ถึงเกณฑ์','1.50 >= 1.50 is true. The pump starts as soon as the limit is reached.'],'ok')}
+$('x1').addEventListener('click',e=>{const b=e.target.closest('button');if(b){x1=+b.dataset.v;ex()}});$('x2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){x2=+b.dataset.v;ex()}});
+const OP={'<':(a,b)=>a<b,'>':(a,b)=>a>b,'==':(a,b)=>a===b,'>=':(a,b)=>a>=b},CS=[[1.8,1.2],[1.5,2.1],[1.8,1.8],[1.2,1.9],[.9,.5]];
+function tests(){const h=$('tb');h.textContent='';if(!rows)return;if(rows==='x'){say($('ts'),['เลือกเครื่องหมายให้ครบทั้งสองช่องก่อน','Choose both operators first.'],'bad');return}
+ const t=el('table','tests'),hd=el('tr');[['คลอง','Canal'],['แม่น้ำ','River'],['โค้ดของคุณสั่ง','Your code says'],['ผล','Result']].forEach(x=>hd.append(el('th','',x)));t.append(hd);let ok=0;
+ rows.forEach(([c,r,k])=>{const g=k===path(c,r),tr=el('tr');ok+=g;tr.append(el('td','',f2(c)),el('td','',f2(r)),el('td','',N[k]),el('td',g?'ok':'bad',g?['ผ่าน','Pass']:['ไม่ผ่าน','Fail']));t.append(tr)});h.append(t);
+ ok===5?say($('ts'),['ผ่านครบ 5 สถานการณ์ คุณเขียนเงื่อนไขคุมสถานีได้แล้ว','All 5 passed. You can now write the station’s conditions.'],'ok'):say($('ts'),[`ผ่าน ${ok} จาก 5 ดูแถวที่ไม่ผ่าน แล้วแก้ทีละเครื่องหมาย`,`${ok} of 5 passed. Look at a failed row and change one operator at a time.`],'bad')}
+$('rt').addEventListener('click',()=>{const a=$('o1').value,b=$('o2').value;rows=!a||!b?'x':CS.map(([c,r])=>[c,r,OP[a](r,c)?0:OP[b](c,1.5)?1:2]);tests()});
+const P=[[1.8,1.2],[1.2,.8],[2.1,2.05],[1.5,1.4],[.9,.5],[1.5,2.1],[1.8,1.8],[2.2,2.4],[1.6,2],[1.45,2.1],[1,1],[.8,2.3],[1.2,1.9]];
+window.G=ST.game($('game'),{file:'sim_station2.html',cls:'o3',items:()=>ST.shuffle([...P]).slice(0,10).map(([c,r])=>{const k=path(c,r),s=r<c?'<':r===c?'=':'>';return{q:[`คลอง ${f2(c)} ม.  แม่น้ำ ${f2(r)} ม.  สั่งอย่างไร`,`Canal ${f2(c)} m, river ${f2(r)} m. What is your order?`],a:k,
+  e:k===0?[`แม่น้ำ ${f2(r)} ต่ำกว่าคลอง ${f2(c)} น้ำไหลออกเองได้`,`The river (${f2(r)}) is lower than the canal (${f2(c)}), so water drains by itself.`]:k===1?[`แม่น้ำไม่ต่ำกว่าคลอง และคลอง ${f2(c)} ถึงเกณฑ์ 1.50 แล้ว`,`The river is not lower, and the canal (${f2(c)}) has reached 1.50.`]:[`แม่น้ำไม่ต่ำกว่าคลอง แต่คลอง ${f2(c)} ยังไม่ถึงเกณฑ์ 1.50`,`The river is not lower, but the canal (${f2(c)}) is still below 1.50.`]}}),
+ opts:N.map((l,i)=>({id:i,l,s:['gateOpen = true','pumpOn = true','else'][i]})),first:['ยังไม่ใช่ ถามข้อแรกก่อนเสมอ แม่น้ำต่ำกว่าคลองไหม','Not yet. Always ask the first question first: is the river lower than the canal?']});
+function code(){const c=cn(),r=rv(),k=path(c,r);$('src').textContent=`#include <stdio.h>
+#include <stdbool.h>
+
+int main(void) {
+    double canal = ${f2(c)}, river = ${f2(r)};
+    bool gateOpen, pumpOn;
+
+    if (river < canal) {
+        gateOpen = true;
+        pumpOn = false;
+    } else if (canal >= 1.50) {
+        gateOpen = false;
+        pumpOn = true;
+    } else {
+        gateOpen = false;
+        pumpOn = false;
+    }
+
+    printf("canal=%.2f river=%.2f\\n", canal, river);
+    printf("gateOpen=%d pumpOn=%d\\n", gateOpen, pumpOn);
+    return 0;
+}`;$('out').textContent=`canal=${f2(c)} river=${f2(r)}\ngateOpen=${k===0?1:0} pumpOn=${k===1?1:0}`}
+ST.copy('cp','src','cm');ST.onLang(()=>{draw();ex();tests()});draw();ex();
+}
+</script>
+</body>
+</html>

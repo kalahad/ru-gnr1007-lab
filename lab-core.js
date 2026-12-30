@@ -160,8 +160,51 @@
     return { reachable, locked, unlocked, price: lab.price || 'ฟรี', code: lab.code || '', order: idx, level: effectiveLevel() };
   }
 
+  /* ============================================================
+   * 2.5) ใช้คู่กับหนังสือ "มือใหม่หัด C" — แก้ที่นี่ที่เดียว
+   *   ch = บท · sec = หัวข้อในหนังสือ ('' = ชุดที่ยังไม่ออก)
+   *   go = สิ่งที่ทำในเว็บ · back = สิ่งที่กลับไปเติมในหนังสือ
+   *   ใช้เลขหัวข้อ ไม่ใช้เลขหน้า เพราะเลขหน้าเปลี่ยนได้เมื่อจัดหน้าใหม่
+   * ============================================================ */
+  const BOOK = {
+    'sim_memory_speed.html':      { ch: 1, sec: '1.3', go: 'กดเริ่มการแข่งขัน แล้วดูว่าใครเข้าเส้นชัยก่อน', back: 'เติมลำดับที่ 1 ถึง 5 ในกรอบ QR หัวข้อ 1.3' },
+    'sim_network_map.html':       { ch: 1, sec: '1.8', go: 'ทำภารกิจจัดหมวดหมู่ให้ครบ 10 สถานการณ์', back: 'จดคะแนนและข้อที่พลาดในกรอบ QR หัวข้อ 1.8' },
+    'sim_compile_interpret.html': { ch: 2, sec: '2.2', go: 'เลือกโหมดมี error ที่บรรทัด 4 แล้วกดเริ่ม', back: 'เติมว่าแต่ละแบบแสดงผลได้กี่บรรทัด ในกรอบ QR หัวข้อ 2.2' },
+    'sim_station.html':           { ch: 3, sec: '3.2', go: 'เลื่อนระดับน้ำให้เกิน 1.50 เมตร แล้วแตะดูข้อมูลทุกช่อง', back: 'เติมตาราง ลองเลือก ในหัวข้อ 3.2' },
+    'sim_ascii.html':             { ch: 3, sec: '3.4', go: 'พิมพ์ชื่อเล่นภาษาอังกฤษ แล้วดูรหัสของแต่ละตัว', back: 'เขียนรหัสชื่อของคุณในกรอบ QR หัวข้อ 3.4' },
+    'sim_overflow.html':          { ch: 3, sec: '3.5', go: 'เลือก unsigned char แล้วกดเพิ่มจนเกิน 255', back: 'เติมเลขก่อนและหลังวนในกรอบ QR หัวข้อ 3.5' },
+    'sim_precedence.html':        { ch: 4, sec: '4.2', go: 'กดโจทย์ 20 / 4 * 2 แล้วกดถัดไปทีละขั้น จากนั้นลอง 7 % 2 * 3 - 1', back: 'เติมคำตอบทั้งสองข้อในกรอบ QR หัวข้อ 4.2' },
+    'sim_station2.html':          { ch: 5, sec: '5.2', go: 'เลื่อนน้ำสองฝั่งให้เจอครบ 3 ทาง', back: 'เขียนเงื่อนไขทั้ง 3 ทางในช่องจดของหัวข้อ 5.2' },
+    'sim_trace.html':             { ch: 5, sec: '5.5', go: 'กดตัวอย่าง for-loop สะสมผลรวม แล้วกดถัดไปจนจบ', back: 'เติมจำนวนรอบและค่า sum ในกรอบ QR หัวข้อ 5.5' },
+    'sim_flowchart.html':         { ch: 10, sec: '10.3', go: 'เรียงบล็อกพาหุ่นยนต์กลับบ้านโดยไม่ชนกำแพง แล้วกดรันโปรแกรม', back: 'เติมจำนวนบล็อกและจำนวนครั้งที่รันไม่ผ่านในกรอบ QR หัวข้อ 10.3' },
+    'sim_array_train.html':       { ch: 7, sec: '7.1', go: 'พิมพ์ 10,25,7,42,3,18 กดสร้างขบวนรถไฟ แล้วเข้าถึงดัชนี 3 และดัชนี 6', back: 'เติมค่าที่ได้และสิ่งที่เกิดขึ้นในกรอบ QR หัวข้อ 7.1' },
+    'sim_sort.html':              { ch: 11, sec: '11.4', go: 'พิมพ์ 5,2,8,1,9,3 กดสร้างชุดข้อมูล แล้วกดทีละขั้นจนเรียงเสร็จ', back: 'เติมตัวท้ายแถวหลังรอบแรกและจำนวนครั้งที่สลับในกรอบ QR หัวข้อ 11.4' }
+  };
+  // แถบ "ใช้คู่กับหนังสือ" ใต้หัวเว็บของทุกห้อง
+  function mountBook(file){
+    const b = BOOK[file];
+    if(!b) return;
+    document.querySelectorAll('.chip').forEach(function(c){
+      const t = c.textContent.trim();
+      if(t.indexOf('สอนช่วงที่') === 0 || t.indexOf('เรียนวันที่') === 0) c.innerHTML = 'ในหนังสือ<b>' + (b.sec ? 'หัวข้อ ' + b.sec : 'บทที่ ' + b.ch) + '</b>';
+    });
+    if(!document.getElementById('bookBarCss')){
+      const st = document.createElement('style');
+      st.id = 'bookBarCss';
+      st.textContent = '.bookBar{background:#fff;border-bottom:3px solid #C9A227;color:#1c2333;padding:12px 20px;line-height:1.7;font-size:.95rem}.bookBar div{max-width:1040px;margin:0 auto}.bookBar b{color:#16306C}.bookBar ol{margin:4px 0 0;padding-left:1.3em}@media(max-width:680px){.backHome{position:static!important;display:block;border-radius:0!important;text-align:center;border:0!important}table.spec{display:block;overflow-x:auto}.card div{min-width:0}.gridHost{overflow-x:auto}}';
+      document.head.appendChild(st);
+    }
+    const head = document.querySelector('header');
+    if(!head || !b.sec) return;
+    const bar = document.createElement('div');
+    bar.className = 'bookBar';
+    bar.innerHTML = '<div><b>ใช้คู่กับหนังสือ บทที่ ' + b.ch + ' หัวข้อ ' + b.sec + '</b><ol><li>อ่านหัวข้อ ' + b.sec + ' ก่อน</li><li>' + b.go + '</li><li>' + b.back + '</li></ol></div>';
+    head.insertAdjacentElement('afterend', bar);
+  }
+
   // แสดง overlay ปิดกั้นถ้าเข้าไม่ได้ (เรียกในหน้า sim_*.html)
   function initGate(file){
+    mountBook(file);
     const st = labStatus(file);
     const gate = document.getElementById('labGate');
     if(!gate) return st;
@@ -490,6 +533,8 @@
   global.LabCore = {
     // rng
     makeRng: makeRng, shuffle: shuffle, pick: pick, randInt: randInt, choice: choice,
+    // book
+    BOOK: BOOK, mountBook: mountBook,
     // gate
     getConfig: getConfig, getOrder: getOrder, labIndex: labIndex, labStatus: labStatus,
     effectiveLevel: effectiveLevel, getLevelBoost: getLevelBoost, setLevelBoost: setLevelBoost,
